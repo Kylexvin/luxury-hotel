@@ -1,0 +1,148 @@
+{
+  "brand": {
+    "name": "Coastal Haven",
+    "logo": "/logo.png",
+    "logoAlt": "Coastal Haven Logo"
+  },
+  "hero": {
+    "backgroundImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600"
+  },
+  "rooms": {
+    "sectionTag": "LUXURY STAYS",
+    "title": "Curated Coastal",
+    "highlightText": "Accommodations",
+    "subtitle": "Each room designed to capture the essence of seaside serenity",
+    "items": [
+      {
+        "id": 1,
+        "name": "Oceanfront Suite",
+        "category": "Luxury Room",
+        "price": "$899",
+        "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800",
+        "features": ["King Bed", "Private Terrace", "Ocean View"]
+      },
+      {
+        "id": 2,
+        "name": "Coastal Deluxe",
+        "category": "Premium Stay",
+        "price": "$599",
+        "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800",
+        "features": ["Queen Bed", "Balcony", "City View"]
+      },
+   {
+        "id": 1,
+        "name": "Oceanfront Suite",
+        "category": "Luxury Room",
+        "price": "$899",
+        "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800",
+        "features": ["King Bed", "Private Terrace", "Ocean View"]
+      },
+      {
+        "id": 2,
+        "name": "Coastal Deluxe",
+        "category": "Premium Stay",
+        "price": "$599",
+        "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800",
+        "features": ["Queen Bed", "Balcony", "City View"]
+      },
+      {
+        "id": 1,
+        "name": "Oceanfront Suite",
+        "category": "Luxury Room",
+        "price": "$899",
+        "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800",
+        "features": ["King Bed", "Private Terrace", "Ocean View"]
+      },
+      {
+        "id": 2,
+        "name": "Coastal Deluxe",
+        "category": "Premium Stay",
+        "price": "$599",
+        "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800",
+        "features": ["Queen Bed", "Balcony", "City View"]
+      }
+    ]
+  },
+  "amenities": {
+    "sectionTag": "PREMIUM AMENITIES",
+    "title": "Unmatched",
+    "highlightText": "Coastal Experiences",
+    "subtitle": "Every detail crafted for your perfect stay",
+    "items": [
+      {
+        "icon": "pool",
+        "title": "Infinity Pool",
+        "description": "Edge pool blending into the ocean horizon"
+      },
+      {
+        "icon": "spa",
+        "title": "Luxury Spa",
+        "description": "Ocean-view treatment rooms with expert therapists"
+      },
+      {
+        "icon": "restaurant",
+        "title": "Fine Dining",
+        "description": "Michelin-starred chefs serving coastal cuisine"
+      },
+      {
+        "icon": "fitness",
+        "title": "Fitness Center",
+        "description": "State-of-the-art equipment with panoramic sea views"
+      },
+      {
+        "icon": "cocktail",
+        "title": "Rooftop Bar",
+        "description": "Sunset cocktails with breathtaking ocean vistas"
+      },
+      {
+        "icon": "beach",
+        "title": "Private Beach",
+        "description": "Exclusive access with water sports equipment"
+      },
+      {
+        "icon": "wifi",
+        "title": "High-Speed WiFi",
+        "description": "Stay connected throughout the entire property"
+      },
+      {
+        "icon": "parking",
+        "title": "Valet Parking",
+        "description": "Complimentary valet service for all guests"
+      },
+      {
+        "icon": "concierge",
+        "title": "24/7 Concierge",
+        "description": "Round-the-clock assistance for all your needs"
+      },
+      {
+        "icon": "yoga",
+        "title": "Beach Yoga",
+        "description": "Daily sunrise yoga sessions on the sand"
+      },
+      {
+        "icon": "business",
+        "title": "Business Center",
+        "description": "Fully equipped meeting rooms and workspaces"
+      },
+      {
+        "icon": "childCare",
+        "title": "Kids Club",
+        "description": "Supervised activities for young guests"
+      }
+    ]
+  },
+  "gallery": {
+    "sectionTag": "VISUAL JOURNEY",
+    "title": "Coastal",
+    "highlightText": "Moments",
+    "subtitle": "Experience the beauty through our lens",
+    "images": [
+      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800",
+      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800",
+      "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800",
+      "https://images.unsplash.com/photo-1590496793929-36417d3117de?w=800",
+      "https://images.unsplash.com/photo-1584132967335-2cfa4774dcb3?w=800",
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+    ]
+  }
+}

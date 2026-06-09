@@ -1,0 +1,155 @@
+/* Amenities Section */
+.amenities {
+  padding: 80px 0;
+  background: #fcfbfa;
+}
+
+.amenities-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.amenities-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.amenities-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #0099cc;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.amenities-header h2 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin: 0 0 16px 0;
+  font-weight: 600;
+}
+
+.amenities-header .highlight {
+  font-weight: 400;
+  font-style: italic;
+  color: #0099cc;
+}
+
+.amenities-subtitle {
+  color: #666;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.amenity-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+}
+
+.amenity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 153, 204, 0.08);
+}
+
+/* Icon Wrapper - Light blue background */
+.amenity-icon-wrapper {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background: rgba(0, 153, 204, 0.1);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+/* Icon - Brand color #0099cc */
+.amenity-icon-wrapper i {
+  font-size: 24px;
+  color: #0099cc;
+  transition: all 0.3s;
+}
+
+/* On hover - Solid brand color background, white icon */
+.amenity-card:hover .amenity-icon-wrapper {
+  background: #0099cc;
+}
+
+.amenity-card:hover .amenity-icon-wrapper i {
+  color: #ffffff;
+}
+
+/* Content colors */
+.amenity-content {
+  flex: 1;
+}
+
+.amenity-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.amenity-description {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Keep text colors consistent on hover */
+.amenity-card:hover .amenity-title {
+  color: #1a1a1a;
+}
+
+.amenity-card:hover .amenity-description {
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .amenities {
+    padding: 60px 0;
+  }
+  
+  .amenities-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .amenities-grid {
+    gap: 20px;
+  }
+  
+  .amenity-card {
+    padding: 18px;
+  }
+  
+  .amenity-icon-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .amenity-icon-wrapper i {
+    font-size: 20px;
+  }
+}

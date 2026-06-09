@@ -1,0 +1,605 @@
+/* Hero Section - Redesigned */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 5%;
+  margin-top: -80px;
+  padding-top: 80px;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 100%);
+  z-index: 1;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 900px;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.highlight {
+  color: #0099cc;
+  position: relative;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #0099cc;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0077aa;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,153,204,0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: #0099cc;
+  transform: translateY(-3px);
+}
+
+/* Music Button - Far Right */
+.music-btn {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+  color: white;
+  font-family: inherit;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.music-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-5px);
+  gap: 12px;
+}
+
+.music-icon {
+  font-size: 1.2rem;
+}
+
+.music-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Music wave animation */
+.music-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 5px;
+}
+
+.music-wave span {
+  width: 3px;
+  height: 10px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.music-btn.playing .music-wave span {
+  animation: wave 0.8s ease-in-out infinite;
+}
+
+.music-btn.playing .music-wave span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.music-btn.playing .music-wave span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-btn.playing .music-wave span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes wave {
+  0%, 100% {
+    height: 10px;
+  }
+  50% {
+    height: 20px;
+  }
+}
+
+/* Desktop Booking Widget */
+.booking-widget-long {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  max-width: 1200px;
+  z-index: 10;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  padding: 0;
+  overflow: hidden;
+}
+
+.booking-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  background: white;
+}
+
+.booking-field {
+  padding: 1.5rem 1rem;
+  border-right: 1px solid #e0e0e0;
+  transition: all 0.3s;
+}
+
+.booking-field:hover {
+  background: #f8f9fa;
+}
+
+.booking-field label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #0099cc;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.booking-field input,
+.booking-field select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a2a3a;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.booking-field input::placeholder {
+  color: #999;
+}
+
+.booking-field input:focus,
+.booking-field select:focus {
+  outline: none;
+}
+
+.booking-btn {
+  background: #0099cc;
+  color: white;
+  border: none;
+  padding: 0 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.booking-btn:hover {
+  background: #0077aa;
+}
+
+/* Mobile Booking Trigger - Hidden on Desktop */
+.mobile-booking-trigger {
+  display: none;
+}
+
+/* Booking Modal - Hidden on Desktop */
+.booking-modal {
+  display: none;
+}
+
+/* ========== RESPONSIVE FIXES ========== */
+/* Tablet & Mobile (768px and below) */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 90vh;
+    padding: 100px 5% 40px; /* Increased top padding from 100px to 120px */
+    margin-top: 0; /* Remove negative margin on mobile */
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 80%;
+    max-width: 280px;
+    padding: 0.9rem 1.5rem;
+  }
+  
+  /* Hide desktop booking widget on mobile */
+  .booking-widget-long {
+    display: none;
+  }
+  
+  /* Show mobile trigger button */
+  .mobile-booking-trigger {
+    display: flex;
+    position: relative;
+    width: 90%;
+    max-width: 300px;
+    margin: 1rem auto 0; /* Reduced margin */
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #0099cc 0%, #0077aa 100%);
+    border: none;
+    border-radius: 60px;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    transition: all 0.3s;
+    z-index: 5;
+    box-shadow: 0 4px 15px rgba(0,153,204,0.3);
+  }
+  
+  /* Music button mobile adjustment */
+  .music-btn {
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1001; /* Ensure it's above navbar */
+  }
+  
+  .music-text {
+    font-size: 0.75rem;
+  }
+  
+  .music-icon {
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Small (480px and below) */
+@media (max-width: 480px) {
+  .hero {
+    padding: 110px 5% 40px; /* Even more padding for very small screens */
+  }
+  
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .hero-buttons {
+    gap: 0.8rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 90%;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  
+  .mobile-booking-trigger {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+    margin: 0.5rem auto 0;
+  }
+  
+  /* Hide text on very small screens, keep icon only */
+  .music-text {
+    display: none;
+  }
+  
+  .music-wave {
+    display: none;
+  }
+  
+  .music-btn {
+    padding: 10px 12px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 100px 5% 30px;
+  }
+  
+  .hero-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: row;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: auto;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+  
+  .music-btn {
+    top: 80px;
+    bottom: auto;
+  }
+  
+  .mobile-booking-trigger {
+    margin: 0.5rem auto 0;
+    padding: 0.7rem 1.2rem;
+  }
+}
+/* Modal Styles */
+.booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  display: flex !important; /* Force display when modal is rendered */
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Remove the .active class requirement */
+.booking-modal-content {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 24px;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2001;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #0099cc 0%, #0077aa 100%);
+  color: white;
+}
+
+.modal-header h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+  color: white;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.modal-close:active {
+  background: rgba(255,255,255,0.3);
+  transform: scale(0.95);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.booking-field-modal {
+  margin-bottom: 1.2rem;
+}
+
+.booking-field-modal label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #0099cc;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.booking-field-modal input,
+.booking-field-modal select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #1a2a3a;
+  background: #f8f9fa;
+  transition: all 0.2s;
+}
+
+.booking-field-modal input:focus,
+.booking-field-modal select:focus {
+  outline: none;
+  border-color: #0099cc;
+  background: white;
+}
+
+.booking-field-modal input,
+.booking-field-modal select {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.modal-booking-btn {
+  width: 100%;
+  padding: 1rem;
+  background: #0099cc;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.2s;
+}
+
+.modal-booking-btn:active {
+  background: #0077aa;
+  transform: scale(0.98);
+}
+
+/* Remove any conflicting display rules */
+@media (max-width: 768px) {
+  .booking-modal {
+    display: flex !important; /* Ensure modal shows on mobile when open */
+  }
+}
+
+@media (min-width: 769px) {
+  .booking-modal {
+    display: flex !important; /* Also show on desktop if needed */
+  }
+}
