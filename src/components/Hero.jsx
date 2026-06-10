@@ -10,6 +10,7 @@ const Hero = ({ data }) => {
   const [showMusicText, setShowMusicText] = useState(true)
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [musicBtnStyle, setMusicBtnStyle] = useState({})
   const audioRef = useRef(null)
 
   useEffect(() => {
@@ -24,6 +25,37 @@ const Hero = ({ data }) => {
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
+  // Handle music button background based on scroll position
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY
+      const heroSection = document.querySelector('.hero')
+      const heroHeight = heroSection?.offsetHeight || 0
+      
+      // Check if we've scrolled past the hero section
+      if (scrollY > heroHeight - 100) {
+        // On white backgrounds - dark button
+        setMusicBtnStyle({
+          background: 'rgba(0, 0, 0, 0.8)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          color: 'white'
+        })
+      } else {
+        // On hero - transparent/light button
+        setMusicBtnStyle({
+          background: 'rgba(255, 255, 255, 0.2)',
+          border: '1px solid rgba(255, 255, 255, 0.3)',
+          color: 'white'
+        })
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    handleScroll() // Initial call
+    
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   const toggleMusic = () => {
     if (isPlaying) {
       audioRef.current.pause()
@@ -36,16 +68,15 @@ const Hero = ({ data }) => {
 
   const openBookingModal = () => {
     setIsBookingModalOpen(true)
-    document.body.style.overflow = 'hidden' // Prevent background scroll
+    document.body.style.overflow = 'hidden'
   }
 
   const closeBookingModal = () => {
     setIsBookingModalOpen(false)
-    document.body.style.overflow = 'auto' // Restore scroll
+    document.body.style.overflow = 'auto'
   }
 
   const handleBooking = () => {
-    // Handle booking logic here
     console.log('Booking:', { checkIn, checkOut, guests, rooms })
     closeBookingModal()
   }
@@ -60,11 +91,15 @@ const Hero = ({ data }) => {
       <div className="hero-overlay"></div>
       <div 
         className="hero-background" 
-        style={{backgroundImage: `url(${data?.hero?.backgroundImage || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80'})`}}
+        style={{backgroundImage: `url(${data?.hero?.backgroundImage || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600'})`}}
       ></div>
       
-      {/* Music Button */}
-      <button className={`music-btn ${isPlaying ? 'playing' : ''}`} onClick={toggleMusic}>
+      {/* Music Button - adapts to scroll */}
+      <button 
+        className={`music-btn ${isPlaying ? 'playing' : ''}`} 
+        onClick={toggleMusic}
+        style={musicBtnStyle}
+      >
         <span className="music-icon">{isPlaying ? '🎵' : '🎵'}</span>
         {showMusicText && (
           <span className="music-text">{isPlaying ? 'Playing' : 'Soft Music'}</span>
@@ -100,7 +135,6 @@ const Hero = ({ data }) => {
                 type="date" 
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
-                placeholder="Add date"
               />
             </div>
             
@@ -110,7 +144,6 @@ const Hero = ({ data }) => {
                 type="date" 
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
-                placeholder="Add date"
               />
             </div>
             
@@ -141,7 +174,7 @@ const Hero = ({ data }) => {
         </div>
       )}
       
-      {/* Mobile Booking Button - Triggers Modal */}
+      {/* Mobile Booking Button - Box style below hero content */}
       {isMobile && (
         <>
           <button className="mobile-booking-trigger" onClick={openBookingModal}>
@@ -166,7 +199,6 @@ const Hero = ({ data }) => {
                       type="date" 
                       value={checkIn}
                       onChange={(e) => setCheckIn(e.target.value)}
-                      placeholder="Select date"
                     />
                   </div>
                   
@@ -176,7 +208,6 @@ const Hero = ({ data }) => {
                       type="date" 
                       value={checkOut}
                       onChange={(e) => setCheckOut(e.target.value)}
-                      placeholder="Select date"
                     />
                   </div>
                   

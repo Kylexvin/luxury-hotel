@@ -1,7 +1,7 @@
 /* Hero Section - Redesigned */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: auto; /* Changed from 100vh to auto for mobile */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11,6 +11,13 @@
   padding: 0 5%;
   margin-top: -80px;
   padding-top: 80px;
+}
+
+/* Desktop - full height */
+@media (min-width: 769px) {
+  .hero {
+    min-height: 100vh;
+  }
 }
 
 .hero-overlay {
@@ -113,15 +120,13 @@
   transform: translateY(-3px);
 }
 
-/* Music Button - Far Right */
+/* Music Button - Adapts to scroll */
 .music-btn {
   position: fixed;
   top: 100px;
   right: 20px;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
   padding: 12px 20px;
   border-radius: 50px;
   cursor: pointer;
@@ -129,13 +134,11 @@
   align-items: center;
   gap: 10px;
   transition: all 0.3s;
-  color: white;
   font-family: inherit;
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 .music-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
   transform: translateX(-5px);
   gap: 12px;
 }
@@ -160,7 +163,7 @@
 .music-wave span {
   width: 3px;
   height: 10px;
-  background: white;
+  background: currentColor;
   border-radius: 2px;
   transition: all 0.3s;
 }
@@ -271,23 +274,39 @@
   background: #0077aa;
 }
 
-/* Mobile Booking Trigger - Hidden on Desktop */
+/* Mobile Booking Trigger - Box style below hero content */
 .mobile-booking-trigger {
   display: none;
 }
 
-/* Booking Modal - Hidden on Desktop */
+/* Booking Modal */
 .booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
   display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.booking-modal.show {
+  display: flex !important;
 }
 
 /* ========== RESPONSIVE FIXES ========== */
+
 /* Tablet & Mobile (768px and below) */
 @media (max-width: 768px) {
   .hero {
-    min-height: 90vh;
-    padding: 100px 5% 40px; /* Increased top padding from 100px to 120px */
-    margin-top: 0; /* Remove negative margin on mobile */
+    min-height: auto;
+    padding: 100px 5% 40px;
+    margin-top: 0;
   }
   
   .hero-title {
@@ -303,6 +322,7 @@
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    margin-bottom: 1rem;
   }
   
   .btn-primary, .btn-secondary {
@@ -316,17 +336,17 @@
     display: none;
   }
   
-  /* Show mobile trigger button */
+  /* Show mobile trigger button - box style */
   .mobile-booking-trigger {
     display: flex;
     position: relative;
     width: 90%;
     max-width: 300px;
-    margin: 1rem auto 0; /* Reduced margin */
+    margin: 20px auto 10px;
     padding: 1rem 1.5rem;
     background: linear-gradient(135deg, #0099cc 0%, #0077aa 100%);
     border: none;
-    border-radius: 60px;
+    border-radius: 16px;
     color: white;
     font-family: inherit;
     font-size: 1rem;
@@ -340,13 +360,35 @@
     box-shadow: 0 4px 15px rgba(0,153,204,0.3);
   }
   
+  .mobile-booking-trigger:active {
+    transform: scale(0.98);
+  }
+  
+  .trigger-icon {
+    font-size: 1.2rem;
+  }
+  
+  .trigger-text {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .trigger-arrow {
+    font-size: 1.1rem;
+    transition: transform 0.3s;
+  }
+  
+  .mobile-booking-trigger:active .trigger-arrow {
+    transform: translateX(5px);
+  }
+  
   /* Music button mobile adjustment */
   .music-btn {
     top: auto;
     bottom: 20px;
     right: 20px;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 1001; /* Ensure it's above navbar */
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
   }
   
   .music-text {
@@ -356,12 +398,17 @@
   .music-icon {
     font-size: 1rem;
   }
+  
+  /* Modal on mobile */
+  .booking-modal {
+    display: flex !important;
+  }
 }
 
 /* Mobile Small (480px and below) */
 @media (max-width: 480px) {
   .hero {
-    padding: 110px 5% 40px; /* Even more padding for very small screens */
+    padding: 100px 5% 30px;
   }
   
   .hero-title {
@@ -385,7 +432,8 @@
   .mobile-booking-trigger {
     padding: 0.8rem 1.2rem;
     font-size: 0.9rem;
-    margin: 0.5rem auto 0;
+    margin: 15px auto 5px;
+    border-radius: 14px;
   }
   
   /* Hide text on very small screens, keep icon only */
@@ -402,13 +450,25 @@
     bottom: 15px;
     right: 15px;
   }
+  
+  .trigger-icon {
+    font-size: 1rem;
+  }
+  
+  .trigger-text {
+    font-size: 0.85rem;
+  }
+  
+  .trigger-arrow {
+    font-size: 0.9rem;
+  }
 }
 
 /* Landscape Mode for Mobile */
 @media (max-width: 768px) and (orientation: landscape) {
   .hero {
     min-height: auto;
-    padding: 100px 5% 30px;
+    padding: 80px 5% 30px;
   }
   
   .hero-title {
@@ -424,7 +484,7 @@
   .hero-buttons {
     flex-direction: row;
     gap: 0.8rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
   }
   
   .btn-primary, .btn-secondary {
@@ -439,10 +499,11 @@
   }
   
   .mobile-booking-trigger {
-    margin: 0.5rem auto 0;
+    margin: 10px auto 5px;
     padding: 0.7rem 1.2rem;
   }
 }
+
 /* Modal Styles */
 .booking-modal {
   position: fixed;
@@ -450,16 +511,15 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(5px);
   z-index: 2000;
-  display: flex !important; /* Force display when modal is rendered */
+  display: none;
   align-items: center;
   justify-content: center;
   animation: fadeIn 0.3s ease;
 }
 
-/* Remove the .active class requirement */
 .booking-modal-content {
   background: white;
   width: 90%;
@@ -566,12 +626,6 @@
   background: white;
 }
 
-.booking-field-modal input,
-.booking-field-modal select {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
 .modal-booking-btn {
   width: 100%;
   padding: 1rem;
@@ -591,15 +645,9 @@
   transform: scale(0.98);
 }
 
-/* Remove any conflicting display rules */
-@media (max-width: 768px) {
-  .booking-modal {
-    display: flex !important; /* Ensure modal shows on mobile when open */
-  }
-}
-
+/* Desktop - modal hidden by default */
 @media (min-width: 769px) {
   .booking-modal {
-    display: flex !important; /* Also show on desktop if needed */
+    display: none !important;
   }
 }

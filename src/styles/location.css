@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Location Section
+   ========================================================================== */
+
+.location {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.location-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section Header */
+.location-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.location-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #0099cc;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.location-header h2 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+
+.location-header .highlight {
+  font-weight: 400;
+  font-style: italic;
+  color: #0099cc;
+}
+
+.location-subtitle {
+  color: #666;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Location Content Grid */
+.location-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+/* Map Section */
+.location-map {
+  position: relative;
+  height: 400px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-pin-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.map-pin-overlay i {
+  color: #0099cc;
+  font-size: 1.1rem;
+}
+
+/* Info Cards */
+.location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.address-card,
+.contact-card,
+.email-card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  gap: 16px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.address-card:hover,
+.contact-card:hover,
+.email-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(0, 153, 204, 0.08);
+}
+
+.address-card i,
+.contact-card i,
+.email-card i {
+  font-size: 1.8rem;
+  color: #0099cc;
+}
+
+.address-card div,
+.contact-card div,
+.email-card div {
+  flex: 1;
+}
+
+.address-card h4,
+.contact-card h4,
+.email-card h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 8px 0;
+}
+
+.address-card p,
+.contact-card p,
+.email-card p {
+  font-size: 1rem;
+  color: #1a1a1a;
+  margin: 0 0 10px 0;
+  font-weight: 500;
+}
+
+.directions-link,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0099cc;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: gap 0.3s;
+}
+
+.directions-link:hover,
+.contact-link:hover {
+  gap: 10px;
+  color: #0077aa;
+}
+
+/* Nearby Attractions */
+.nearby-section {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.nearby-section h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.nearby-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.nearby-item:hover {
+  background: rgba(0, 153, 204, 0.05);
+  transform: translateX(5px);
+}
+
+.nearby-item i {
+  font-size: 1.5rem;
+  color: #0099cc;
+  width: 40px;
+  text-align: center;
+}
+
+.nearby-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 4px 0;
+}
+
+.nearby-item p {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .location-content {
+    gap: 30px;
+  }
+  
+  .location-map {
+    height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .location {
+    padding: 60px 0;
+  }
+  
+  .location-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .location-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .location-map {
+    height: 300px;
+  }
+  
+  .nearby-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .nearby-section {
+    padding: 24px;
+  }
+  
+  .address-card,
+  .contact-card,
+  .email-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-container {
+    padding: 0 16px;
+  }
+  
+  .location-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .location-map {
+    height: 250px;
+  }
+  
+  .map-pin-overlay {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+  
+  .map-pin-overlay i {
+    font-size: 0.9rem;
+  }
+  
+  .address-card i,
+  .contact-card i,
+  .email-card i {
+    font-size: 1.4rem;
+  }
+  
+  .address-card p,
+  .contact-card p,
+  .email-card p {
+    font-size: 0.85rem;
+  }
+  
+  .nearby-section h3 {
+    font-size: 1.1rem;
+  }
+  
+  .nearby-item i {
+    font-size: 1.2rem;
+    width: 32px;
+  }
+  
+  .nearby-item h4 {
+    font-size: 0.9rem;
+  }
+}

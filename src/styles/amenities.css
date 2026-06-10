@@ -1,6 +1,6 @@
 /* Amenities Section */
 .amenities {
-  padding: 80px 0;
+  padding: 60px 0;
   background: #fcfbfa;
 }
 
@@ -12,7 +12,7 @@
 
 .amenities-header {
   text-align: center;
-  margin-bottom: 56px;
+  margin-bottom: 40px;
 }
 
 .amenities-tag {
@@ -29,7 +29,7 @@
   font-family: 'Playfair Display', 'Georgia', serif;
   font-size: 2.5rem;
   color: #1a1a1a;
-  margin: 0 0 16px 0;
+  margin: 0 0 12px 0;
   font-weight: 600;
 }
 
@@ -46,50 +46,69 @@
   margin: 0 auto;
 }
 
+/* Grid Layout */
 .amenities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 
 .amenity-card {
   background: white;
-  border-radius: 20px;
-  padding: 24px;
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
-  gap: 16px;
+  gap: 14px;
   transition: all 0.3s;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
   border: 1px solid rgba(0, 0, 0, 0.03);
   cursor: pointer;
 }
 
-.amenity-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 153, 204, 0.08);
-}
-
-/* Icon Wrapper - Light blue background */
+/* Icon Wrapper */
 .amenity-icon-wrapper {
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   background: rgba(0, 153, 204, 0.1);
-  border-radius: 16px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s;
 }
 
-/* Icon - Brand color #0099cc */
 .amenity-icon-wrapper i {
-  font-size: 24px;
+  font-size: 22px;
   color: #0099cc;
   transition: all 0.3s;
 }
 
-/* On hover - Solid brand color background, white icon */
+/* Content - visible on desktop */
+.amenity-content {
+  flex: 1;
+}
+
+.amenity-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 6px 0;
+}
+
+.amenity-description {
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Hover effects */
+.amenity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 153, 204, 0.08);
+}
+
 .amenity-card:hover .amenity-icon-wrapper {
   background: #0099cc;
 }
@@ -98,58 +117,88 @@
   color: #ffffff;
 }
 
-/* Content colors */
-.amenity-content {
-  flex: 1;
-}
-
-.amenity-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin: 0 0 8px 0;
-}
-
-.amenity-description {
-  font-size: 0.85rem;
-  color: #666;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Keep text colors consistent on hover */
-.amenity-card:hover .amenity-title {
-  color: #1a1a1a;
-}
-
-.amenity-card:hover .amenity-description {
-  color: #666;
-}
-
-/* Responsive */
+/* ============================================
+   MOBILE: ICONS ONLY, NO TEXT
+   ============================================ */
 @media (max-width: 768px) {
   .amenities {
-    padding: 60px 0;
+    padding: 50px 0;
   }
   
   .amenities-header h2 {
     font-size: 1.8rem;
   }
   
+  /* Compact grid for mobile - icons only */
   .amenities-grid {
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 16px;
   }
   
   .amenity-card {
-    padding: 18px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 12px;
+    gap: 0;
   }
   
+  /* Hide title and description on mobile */
+  .amenity-content {
+    display: none;
+  }
+  
+  /* Make icons larger and centered */
   .amenity-icon-wrapper {
-    width: 44px;
-    height: 44px;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
   }
   
   .amenity-icon-wrapper i {
-    font-size: 20px;
+    font-size: 28px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  .amenities-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 12px;
+  }
+  
+  .amenity-card {
+    padding: 16px 8px;
+  }
+  
+  .amenity-icon-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .amenity-icon-wrapper i {
+    font-size: 24px;
+  }
+}
+
+/* Desktop - show full content */
+@media (min-width: 769px) {
+  .amenity-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 20px;
+  }
+  
+  .amenity-content {
+    display: block;
+  }
+  
+  .amenity-icon-wrapper {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .amenity-icon-wrapper i {
+    font-size: 24px;
   }
 }

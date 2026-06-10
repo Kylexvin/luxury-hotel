@@ -2,7 +2,8 @@
   "brand": {
     "name": "Coastal Haven",
     "logo": "/logo.png",
-    "logoAlt": "Coastal Haven Logo"
+    "logoAlt": "Coastal Haven Logo",
+    "whatsappNumber": "254700123456"
   },
   "hero": {
     "backgroundImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600"
@@ -27,9 +28,9 @@
         "category": "Premium Stay",
         "price": "$599",
         "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800",
-        "features": ["Queen Bed", "Balcony", "City View"]
+        "features": ["Queen Bed", "Private Terrace", "City View"]
       },
-   {
+            {
         "id": 1,
         "name": "Oceanfront Suite",
         "category": "Luxury Room",
@@ -43,9 +44,9 @@
         "category": "Premium Stay",
         "price": "$599",
         "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800",
-        "features": ["Queen Bed", "Balcony", "City View"]
+        "features": ["Queen Bed", "Private Terrace", "City View"]
       },
-      {
+            {
         "id": 1,
         "name": "Oceanfront Suite",
         "category": "Luxury Room",
@@ -59,7 +60,7 @@
         "category": "Premium Stay",
         "price": "$599",
         "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800",
-        "features": ["Queen Bed", "Balcony", "City View"]
+        "features": ["Queen Bed", "Private Terrace", "City View"]
       }
     ]
   },
@@ -113,21 +114,6 @@
         "icon": "concierge",
         "title": "24/7 Concierge",
         "description": "Round-the-clock assistance for all your needs"
-      },
-      {
-        "icon": "yoga",
-        "title": "Beach Yoga",
-        "description": "Daily sunrise yoga sessions on the sand"
-      },
-      {
-        "icon": "business",
-        "title": "Business Center",
-        "description": "Fully equipped meeting rooms and workspaces"
-      },
-      {
-        "icon": "childCare",
-        "title": "Kids Club",
-        "description": "Supervised activities for young guests"
       }
     ]
   },
@@ -141,8 +127,61 @@
       "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800",
       "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800",
       "https://images.unsplash.com/photo-1590496793929-36417d3117de?w=800",
-      "https://images.unsplash.com/photo-1584132967335-2cfa4774dcb3?w=800",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800",
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+    ]
+  },
+  "location": {
+    "sectionTag": "FIND US",
+    "title": "Our",
+    "highlightText": "Location",
+    "subtitle": "Perfectly situated along Kenya's stunning coastline",
+    "address": "Diani Beach Road, Diani, Kenya",
+    "phone": "+254 700 123 456",
+    "email": "stay@coastalhaven.co.ke",
+    "mapPin": "https://maps.google.com/maps?q=Diani+Beach+Kenya&z=15",
+    "directionsLink": "https://maps.google.com/?daddr=Diani+Beach+Kenya",
+    "coordinates": {
+      "lat": -4.3084,
+      "lng": 39.5888
+    },
+    "nearby": [
+      {
+        "name": "Diani Beach",
+        "distance": "0.1 km",
+        "icon": "fas fa-umbrella-beach"
+      },
+      {
+        "name": "Mombasa Marine Park",
+        "distance": "24 km",
+        "icon": "fas fa-fish"
+      },
+      {
+        "name": "Moi International Airport (MBA)",
+        "distance": "35 km",
+        "icon": "fas fa-plane"
+      },
+      {
+        "name": "Fort Jesus Museum",
+        "distance": "32 km",
+        "icon": "fas fa-landmark"
+      },
+      {
+        "name": "Shimba Hills National Reserve",
+        "distance": "40 km",
+        "icon": "fas fa-tree"
+      },
+      {
+        "name": "Wasini Island",
+        "distance": "48 km",
+        "icon": "fas fa-water"
+      },
+  
+      {
+        "name": "Kongo Mosque",
+        "distance": "29 km",
+        "icon": "fas fa-mosque"
+      }
     ]
   }
 }

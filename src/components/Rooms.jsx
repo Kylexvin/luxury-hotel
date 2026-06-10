@@ -8,6 +8,23 @@ const Rooms = ({ data }) => {
   const highlightText = data?.rooms?.highlightText || "Accommodations"
   const subtitle = data?.rooms?.subtitle || "Each room designed to capture the essence of seaside serenity"
 
+  // Map features to Font Awesome icons
+  const getFeatureIcon = (feature) => {
+    const iconMap = {
+      'King Bed': 'fas fa-bed',
+      'Queen Bed': 'fas fa-bed',
+      '2 King Beds': 'fas fa-bed',
+      'Private Terrace': 'fas fa-umbrella',
+      'Balcony': 'fas fa-balcony',
+      'Ocean View': 'fas fa-water',
+      'City View': 'fas fa-city',
+      'Private Pool': 'fas fa-swimming-pool',
+      'Butler Service': 'fas fa-concierge-bell', 
+      'City + Ocean View': 'fas fa-eye'
+    }
+    return iconMap[feature] || 'fas fa-check-circle'
+  }
+
   return (
     <section id="rooms" className="rooms">
       <div className="container">
@@ -22,8 +39,8 @@ const Rooms = ({ data }) => {
         
         {/* Rooms Layout Grid */}
         <div className="rooms-grid">
-          {rooms.map(room => (
-            <div key={room.id} className="room-card">
+          {rooms.map((room, index) => (
+            <div key={index} className="room-card">
               
               {/* 1. Top Section: Image wrapper handling the interlocking badge geometry */}
               <div className="room-image-wrapper">
@@ -33,9 +50,6 @@ const Rooms = ({ data }) => {
                 <div className="room-badge">
                   <span>{room.category || "Luxury Room"}</span>
                 </div>
-                
-                {/* The white background cutout mask shape */}
-                <div className="image-cutout-mask"></div>
               </div>
               
               {/* 2. Bottom Section: Content Container (The Body Flow) */}
@@ -56,10 +70,11 @@ const Rooms = ({ data }) => {
                   </div>
                 </div>
                 
-                {/* Card Footer Line - Specifications/Features */}
+                {/* Card Footer Line - Specifications/Features with Icons */}
                 <div className="room-footer">
                   {room.features?.map((feature, i) => (
                     <div key={i} className="feature-item">
+                      <i className={getFeatureIcon(feature)}></i>
                       <span className="feature-text">{feature}</span>
                     </div>
                   ))}
