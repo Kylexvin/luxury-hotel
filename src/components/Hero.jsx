@@ -85,7 +85,7 @@ const Hero = ({ data }) => {
     <section className="hero">
       {/* Background Audio */}
       <audio ref={audioRef} loop>
-        <source src="/music.mpeg" type="audio/mpeg" />
+        <source src="/music_2.mp3" type="audio/mpeg" />
       </audio>
 
       <div className="hero-overlay"></div>
